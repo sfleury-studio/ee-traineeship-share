@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photographic Care &amp; Preservation Traineeship 2026 — Schedule</title>
+<style>
+  :root{
+    --plane:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+    --hair:#e1e0d9; --ring:rgba(11,11,11,0.10);
+    --studio:#2a78d6; --placement:#1baf7a; --visit:#eb6834;
+    --studio-ink:#ffffff; --placement-ink:#08301f; --visit-ink:#ffffff;
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --plane:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7; --muted:#898781;
+    --hair:#2c2c2a; --ring:rgba(255,255,255,0.10);
+    --studio:#3987e5; --placement:#199e70; --visit:#d95926;
+    --studio-ink:#ffffff; --placement-ink:#ffffff; --visit-ink:#ffffff;
+    color-scheme:dark;
+  }
+  @media (prefers-color-scheme:dark){
+    html:not([data-theme="light"]){
+      --plane:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7; --muted:#898781;
+      --hair:#2c2c2a; --ring:rgba(255,255,255,0.10);
+      --studio:#3987e5; --placement:#199e70; --visit:#d95926;
+      --studio-ink:#ffffff; --placement-ink:#ffffff; --visit-ink:#ffffff;
+      color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--plane);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;
+    -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 64px;}
+  header h1{font-size:1.5rem;margin:0 0 4px;letter-spacing:-0.01em;}
+  header p.sub{margin:0 0 18px;color:var(--ink2);font-size:0.95rem;}
+  .bar{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;
+    padding:14px 16px;background:var(--surface);border:1px solid var(--hair);
+    border-radius:12px;margin-bottom:8px;}
+  .group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .group .lbl{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);}
+  button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--hair);
+    padding:5px 12px;border-radius:999px;cursor:pointer;font-size:0.85rem;}
+  button:hover{border-color:var(--muted);}
+  button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink);}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:14px 2px 20px;font-size:0.85rem;color:var(--ink2);}
+  .legend .k{display:inline-flex;align-items:center;gap:7px;}
+  .sw{width:13px;height:13px;border-radius:4px;display:inline-block;}
+  .sw.studio{background:var(--studio)} .sw.placement{background:var(--placement)} .sw.visit{background:var(--visit)}
+  .legend .note{color:var(--muted);}
+  .month{margin:26px 0 8px;}
+  .month h2{font-size:1.02rem;margin:0 0 10px;font-weight:600;letter-spacing:-0.01em;}
+  .dow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px;}
+  .dow span{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);text-align:center;}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+  .cell{background:var(--surface);border:1px solid var(--hair);border-radius:9px;
+    min-height:78px;padding:6px 6px 8px;}
+  .cell.empty{background:transparent;border-color:transparent;}
+  .cell .dn{font-size:0.72rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:4px;}
+  .cell.weekend{background:color-mix(in srgb,var(--surface) 100%, var(--muted) 6%);}
+  .chip{display:block;width:100%;text-align:left;border:0;border-radius:6px;
+    padding:4px 7px;margin:3px 0;font-size:0.76rem;line-height:1.25;cursor:default;
+    color:#fff;position:relative;}
+  .chip .who{opacity:0.92;font-weight:600;}
+  .chip.studio{background:var(--studio);color:var(--studio-ink);}
+  .chip.placement{background:var(--placement);color:var(--placement-ink);}
+  .chip.visit{background:var(--visit);color:var(--visit-ink);}
+  .chip.tbc{border:1.5px dashed rgba(255,255,255,0.85);opacity:0.9;}
+  .chip .prov{font-style:italic;opacity:0.9;}
+  .sw.tbc{background:var(--placement);border:1.5px dashed var(--ink);}
+  .tag.tbc-tag{background:transparent;color:var(--ink2);border:1px dashed var(--muted);font-size:0.72rem;}
+  .card{background:var(--surface);border:1px solid var(--hair);border-radius:12px;padding:16px 18px;}
+  .card p{margin:0 0 10px;} .card p:last-child{margin-bottom:0;}
+  .card .lead{font-weight:600;margin-bottom:6px;}
+  .card ul.amc{margin:0 0 12px;padding-left:20px;} .card ul.amc li{margin:3px 0;}
+  .card .tbcnote{color:var(--ink2);}
+  body[data-filter="Alice"] .autumn li:not([data-alice]),
+  body[data-filter="Jay"] .autumn li:not([data-jay]){display:none;}
+  body[data-filter="Alice"] .chip:not([data-alice]),
+  body[data-filter="Jay"] .chip:not([data-jay]){opacity:0.16;filter:grayscale(0.6);}
+  /* list view */
+  .list{display:none;}
+  body[data-view="list"] .cal{display:none;}
+  body[data-view="list"] .list{display:block;}
+  table{border-collapse:collapse;width:100%;font-size:0.86rem;}
+  th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--hair);vertical-align:top;}
+  th{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);font-weight:600;}
+  td.d{white-space:nowrap;color:var(--ink2);font-variant-numeric:tabular-nums;}
+  .tag{display:inline-block;padding:1px 7px;border-radius:5px;color:#fff;font-size:0.75rem;}
+  .tag.studio{background:var(--studio);color:var(--studio-ink);} .tag.placement{background:var(--placement);color:var(--placement-ink);} .tag.visit{background:var(--visit);color:var(--visit-ink);}
+  body[data-filter="Alice"] tr:not([data-alice]),
+  body[data-filter="Jay"] tr:not([data-jay]){display:none;}
+  footer{margin-top:34px;color:var(--muted);font-size:0.8rem;border-top:1px solid var(--hair);padding-top:14px;}
+  a{color:var(--studio);}
+  #tip{position:fixed;z-index:50;pointer-events:none;max-width:280px;background:var(--ink);
+    color:var(--surface);padding:8px 10px;border-radius:8px;font-size:0.8rem;line-height:1.35;
+    box-shadow:0 6px 20px rgba(0,0,0,0.25);opacity:0;transition:opacity .1s;}
+  #tip b{display:block;margin-bottom:2px;}
+  #tip .m{opacity:0.8;}
+</style>
+</head>
+<body data-filter="All" data-view="cal">
+<div class="wrap">
+  <header>
+    <h1>Photographic Care &amp; Preservation Traineeship 2026</h1>
+    <p class="sub">Schedule for Alice Mercier and Jay Davis · studio sessions, placements and visits · run by Simon Fleury, Equivalent Experience CIC.</p>
+  </header>
+
+  <div class="bar">
+    <div class="group"><span class="lbl">Show</span>
+      <button data-f="All" aria-pressed="true">Everyone</button>
+      <button data-f="Alice" aria-pressed="false">Alice</button>
+      <button data-f="Jay" aria-pressed="false">Jay</button>
+    </div>
+    <div class="group"><span class="lbl">View</span>
+      <button data-v="cal" aria-pressed="true">Calendar</button>
+      <button data-v="list" aria-pressed="false">List</button>
+    </div>
+    <div class="group"><span class="lbl">Theme</span>
+      <button id="theme">Toggle light / dark</button>
+    </div>
+    <div class="group" style="margin-left:auto">
+      <span class="lbl">Subscribe</span><a href="calendar.ics" id="ics">add to your calendar (.ics)</a>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span class="k"><span class="sw studio"></span>Studio session</span>
+    <span class="k"><span class="sw placement"></span>Placement</span>
+    <span class="k"><span class="sw visit"></span>Visit</span>
+    <span class="note">Placement venue (Bodleian, AMC, Tate) and trainee are labelled on each entry. The autumn term is summarised at the end and remains provisional.</span>
+  </div>
+
+  <div class="cal" id="cal"></div>
+
+  <div class="list" id="list"></div>
+
+  <footer>
+    Source: Fleury Studio schedule, as of 23 July 2026. Semester 1–2 run January–June (Bodleian &amp; Archive of Modern Conflict placements); August is studio closure. <strong>The autumn term is not yet scheduled</strong> — it resumes in October on a date still to be confirmed. An indicative pattern of Archive of Modern Conflict days is summarised above but is not yet confirmed with the Archive; Tate placements and studio sessions are to be confirmed; there are no Bodleian days from October. Studio sessions are Tuesdays.
+    Maintained by Simon Fleury, Equivalent Experience CIC — questions or changes: <a href="mailto:sfleury@simonfleury.studio">sfleury@simonfleury.studio</a>.
+  </footer>
+</div>
+<div id="tip"></div>
+
+<script>
+// Traineeship events (CIC - Traineeship strand). type: studio|placement|visit.
+const EV = [
+  {d:"2026-01-12",t:"placement",v:"Bodleian",who:["Alice","Jay"],title:"Bodleian placement — intro & tour",n:"LH showing photographs/collections. Examples of photo housing. Tour of library & introduction to C&CC."},
+  {d:"2026-01-13",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio Day 01 — Identification",n:""},
+  {d:"2026-01-19",t:"placement",v:"Bodleian",who:["Alice"],title:"Bodleian placement",n:""},
+  {d:"2026-01-19",t:"placement",v:"AMC",who:["Jay"],title:"Archive of Modern Conflict placement",n:"Collection management."},
+  {d:"2026-01-20",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session 02 — Conservation & Ethics",n:"With Stephanie."},
+  {d:"2026-01-26",t:"placement",v:"Bodleian",who:["Alice","Jay"],title:"Bodleian placement",n:""},
+  {d:"2026-01-27",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session — Science Basics",n:"External trainer: Stephanie."},
+  {d:"2026-01-29",t:"placement",v:"AMC",who:["Jay"],title:"Archive of Modern Conflict placement",n:"Collection management."},
+  {d:"2026-02-02",t:"placement",v:"Bodleian",who:["Alice"],title:"Bodleian placement",n:""},
+  {d:"2026-02-02",t:"placement",v:"AMC",who:["Jay"],title:"Archive of Modern Conflict placement",n:"Collection management."},
+  {d:"2026-02-03",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session — Intro to Photo History & Processes",n:""},
+  {d:"2026-02-09",t:"placement",v:"Bodleian",who:["Alice"],title:"Bodleian placement",n:""},
+  {d:"2026-02-09",t:"placement",v:"AMC",who:["Jay"],title:"Archive of Modern Conflict placement",n:"Collection management."},
+  {d:"2026-02-10",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session — Dr Hope Kingsley (pm)",n:"With Stephanie."},
+  {d:"2026-02-16",t:"placement",v:"Bodleian",who:["Alice"],title:"Bodleian placement",n:""},
+  {d:"2026-02-16",t:"placement",v:"AMC",who:["Jay"],title:"Archive of Modern Conflict placement",n:"Collection management."},
+  {d:"2026-02-17",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session — Identification and Paste",n:""},
+  {d:"2026-02-23",t:"placement",v:"Bodleian",who:["Alice"],title:"Bodleian placement",n:""},
+  {d:"2026-02-23",t:"placement",v:"AMC",who:["Jay"],title:"Archive of Modern Conflict placement",n:"Collection management."},
+  {d:"2026-02-24",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session & Dr Hope Kingsley",n:""},
+  {d:"2026-03-02",t:"placement",v:"Bodleian",who:["Alice"],title:"Bodleian placement",n:""},
+  {d:"2026-03-02",t:"placement",v:"AMC",who:["Jay"],title:"Archive of Modern Conflict placement",n:"Collection management."},
+  {d:"2026-03-03",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session & Dr Hope Kingsley",n:""},
+  {d:"2026-03-04",t:"visit",v:"Tate",who:["Alice","Jay"],title:"Tate Conservation Studio visit",n:"14:00. With Simon."},
+  {d:"2026-03-09",t:"placement",v:"Bodleian",who:["Alice"],title:"Bodleian placement",n:""},
+  {d:"2026-03-09",t:"placement",v:"AMC",who:["Jay"],title:"Archive of Modern Conflict placement",n:"Collection management."},
+  {d:"2026-03-10",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session — Identification: Review & Consolidation",n:""},
+  {d:"2026-03-16",t:"placement",v:"Bodleian",who:["Alice","Jay"],title:"Bodleian placement",n:""},
+  {d:"2026-03-17",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Documentation I — Introduction to Condition Assessment",n:"Intro slides + practical exercise using studio objects."},
+  {d:"2026-03-23",t:"placement",v:"AMC",who:["Alice"],title:"Archive of Modern Conflict placement",n:"Collection management."},
+  {d:"2026-03-23",t:"placement",v:"Bodleian",who:["Jay"],title:"Bodleian placement",n:""},
+  {d:"2026-03-24",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Documentation II — Writing Condition Reports",n:"Slides + peer-review writing exercise."},
+  {d:"2026-03-30",t:"placement",v:"Bodleian",who:["Jay"],title:"Bodleian placement",n:""},
+  {d:"2026-03-30",t:"placement",v:"AMC",who:["Alice"],title:"Archive of Modern Conflict placement",n:"Collection management."},
+  {d:"2026-03-31",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Deterioration, Treatment & Repair 1",n:"With Stephanie."},
+  {d:"2026-04-09",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Deterioration, Treatment & Repair 2",n:""},
+  {d:"2026-04-13",t:"placement",v:"Bodleian",who:["Jay"],title:"Bodleian placement",n:""},
+  {d:"2026-04-13",t:"placement",v:"AMC",who:["Alice"],title:"Archive of Modern Conflict placement",n:"Collection management."},
+  {d:"2026-04-20",t:"placement",v:"Bodleian",who:["Jay"],title:"Bodleian placement",n:""},
+  {d:"2026-04-20",t:"placement",v:"AMC",who:["Alice"],title:"Archive of Modern Conflict placement",n:"Collection management."},
+  {d:"2026-04-21",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Deterioration, Treatment & Repair 3",n:"With Stephanie."},
+  {d:"2026-04-27",t:"placement",v:"Bodleian",who:["Jay"],title:"Bodleian placement",n:""},
+  {d:"2026-04-27",t:"placement",v:"AMC",who:["Alice"],title:"Archive of Modern Conflict placement",n:"Collection management."},
+  {d:"2026-04-28",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Deterioration, Treatment & Repair 4",n:""},
+  {d:"2026-05-05",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Conservation Mounting and Hingeing",n:"External trainer: Ina Baumeister."},
+  {d:"2026-05-11",t:"placement",v:"Bodleian",who:["Jay"],title:"Bodleian placement",n:""},
+  {d:"2026-05-11",t:"placement",v:"AMC",who:["Alice"],title:"Archive of Modern Conflict placement",n:"Collection management."},
+  {d:"2026-05-12",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Conservation Mounting and Hingeing",n:"With Stephanie; Ina Baumeister."},
+  {d:"2026-05-18",t:"placement",v:"Bodleian",who:["Jay"],title:"Bodleian placement",n:""},
+  {d:"2026-05-18",t:"placement",v:"AMC",who:["Alice"],title:"Archive of Modern Conflict placement",n:"Collection management."},
+  {d:"2026-05-22",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Mounting & Housing for Photographs and Works on Paper",n:"With Ina Baumeister."},
+  {d:"2026-05-26",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Storage and Display",n:""},
+  {d:"2026-06-01",t:"placement",v:"Bodleian",who:["Alice","Jay"],title:"Bodleian placement",n:""},
+  {d:"2026-06-01",t:"placement",v:"AMC",who:["Alice"],title:"Archive of Modern Conflict placement",n:"Collection management."},
+  {d:"2026-06-02",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio Day with Susan Catcher — lining",n:""},
+  {d:"2026-06-09",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session",n:""},
+  {d:"2026-10-05",t:"placement",v:"AMC",who:["Jay"],title:"Archive of Modern Conflict placement",n:"Semester 3 rotation."},
+  {d:"2026-10-05",t:"placement",v:"Tate",who:["Alice"],title:"Tate Paper Conservation placement",n:"Semester 3 rotation."},
+  {d:"2026-10-06",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session (TBC)",n:""},
+  {d:"2026-10-12",t:"placement",v:"AMC",who:["Jay"],title:"Archive of Modern Conflict placement",n:""},
+  {d:"2026-10-12",t:"placement",v:"Tate",who:["Alice"],title:"Tate Paper Conservation placement",n:""},
+  {d:"2026-10-13",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session (TBC)",n:""},
+  {d:"2026-10-19",t:"placement",v:"AMC",who:["Jay"],title:"Archive of Modern Conflict placement",n:""},
+  {d:"2026-10-19",t:"placement",v:"Tate",who:["Alice"],title:"Tate Paper Conservation placement",n:""},
+  {d:"2026-10-20",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session (TBC)",n:""},
+  {d:"2026-10-26",t:"placement",v:"Tate",who:["Alice"],title:"Tate Paper Conservation placement",n:""},
+  {d:"2026-10-26",t:"placement",v:"AMC",who:["Jay"],title:"Archive of Modern Conflict placement",n:""},
+  {d:"2026-10-27",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session (TBC)",n:""},
+  {d:"2026-11-02",t:"placement",v:"AMC",who:["Jay"],title:"Archive of Modern Conflict placement",n:""},
+  {d:"2026-11-02",t:"placement",v:"Tate",who:["Alice"],title:"Tate Paper Conservation placement",n:""},
+  {d:"2026-11-03",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session (TBC)",n:""},
+  {d:"2026-11-09",t:"placement",v:"AMC",who:["Alice"],title:"Archive of Modern Conflict placement",n:"Rotation swap."},
+  {d:"2026-11-09",t:"placement",v:"Tate",who:["Jay"],title:"Tate Paper Conservation placement",n:"Rotation swap."},
+  {d:"2026-11-10",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session (TBC)",n:""},
+  {d:"2026-11-16",t:"placement",v:"Tate",who:["Jay"],title:"Tate Paper Conservation placement",n:""},
+  {d:"2026-11-16",t:"placement",v:"AMC",who:["Alice"],title:"Archive of Modern Conflict placement",n:""},
+  {d:"2026-11-17",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session (TBC)",n:""},
+  {d:"2026-11-23",t:"placement",v:"Tate",who:["Jay"],title:"Tate Paper Conservation placement",n:""},
+  {d:"2026-11-23",t:"placement",v:"AMC",who:["Alice"],title:"Archive of Modern Conflict placement",n:""},
+  {d:"2026-11-24",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session (TBC)",n:""},
+  {d:"2026-11-30",t:"placement",v:"Tate",who:["Jay"],title:"Tate Paper Conservation placement",n:""},
+  {d:"2026-11-30",t:"placement",v:"AMC",who:["Alice"],title:"Archive of Modern Conflict placement",n:""},
+  {d:"2026-12-01",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session (TBC)",n:""},
+  {d:"2026-12-07",t:"placement",v:"AMC",who:["Alice"],title:"Archive of Modern Conflict placement",n:""},
+  {d:"2026-12-07",t:"placement",v:"Tate",who:["Jay"],title:"Tate Paper Conservation placement",n:""},
+  {d:"2026-12-08",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session (TBC)",n:""},
+];
+
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DOW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const initials=w=>w.map(x=>x[0]).join(" ");
+const whoLabel=e=>e.t==="studio"?"Studio":e.v;
+
+function parse(d){const[y,m,da]=d.split("-").map(Number);return{y,m:m-1,da};}
+function build(){
+  const cal=document.getElementById("cal");
+  const SPRING=EV.filter(e=>e.d<"2026-10-01");
+  const AUT=EV.filter(e=>e.d>="2026-10-01"&&e.t==="placement"&&e.v==="AMC");
+  const byMonth={};
+  SPRING.forEach(e=>{const p=parse(e.d);const k=p.y+"-"+p.m;(byMonth[k]=byMonth[k]||[]).push(e);});
+  const keys=Object.keys(byMonth).sort((a,b)=>{const[ay,am]=a.split("-").map(Number),[by,bm]=b.split("-").map(Number);return ay-by||am-bm;});
+  keys.forEach(k=>{
+    const[y,m]=k.split("-").map(Number);
+    const first=new Date(Date.UTC(y,m,1)); let lead=(first.getUTCDay()+6)%7; // Mon=0
+    const days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+    const sec=document.createElement("section");sec.className="month";
+    sec.innerHTML=`<h2>${MONTHS[m]} ${y}</h2><div class="dow">${DOW.map(d=>`<span>${d}</span>`).join("")}</div>`;
+    const grid=document.createElement("div");grid.className="grid";
+    for(let i=0;i<lead;i++){const c=document.createElement("div");c.className="cell empty";grid.appendChild(c);}
+    for(let day=1;day<=days;day++){
+      const c=document.createElement("div");const dow=(new Date(Date.UTC(y,m,day)).getUTCDay()+6)%7;
+      c.className="cell"+(dow>=5?" weekend":"");
+      c.innerHTML=`<div class="dn">${day}</div>`;
+      const ds=`${y}-${String(m+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+      byMonth[k].filter(e=>e.d===ds).forEach(e=>c.appendChild(chip(e)));
+      grid.appendChild(c);
+    }
+    sec.appendChild(grid);cal.appendChild(sec);
+  });
+  // Autumn (Semester 3) — provisional summary card instead of a full grid
+  const jay=AUT.filter(e=>e.who.includes("Jay")).map(e=>fmt(e.d));
+  const alice=AUT.filter(e=>e.who.includes("Alice")).map(e=>fmt(e.d));
+  let li="";
+  if(jay.length)li+=`<li data-jay="1"><b>Jay:</b> ${jay.join(", ")}</li>`;
+  if(alice.length)li+=`<li data-alice="1"><b>Alice:</b> ${alice.join(", ")}</li>`;
+  const card=document.createElement("section");card.className="month autumn";
+  card.innerHTML=`<h2>Autumn term — provisional</h2><div class="card">`+
+    `<p>Semester 3 resumes in October, though <strong>the restart date is still to be confirmed</strong>.</p>`+
+    `<p class="lead">Expected — Archive of Modern Conflict placement days:</p>`+
+    `<ul class="amc">${li}</ul>`+
+    `<p class="tbcnote">The placement days are expected, but the Archive of Modern Conflict has not yet confirmed how Jay and Alice will be working there. <strong>Also to be confirmed:</strong> Tate paper-conservation placements and the autumn studio sessions.</p>`+
+    `</div>`;
+  cal.appendChild(card);
+}
+function chip(e){
+  const b=document.createElement("div");
+  const prov=e.d>="2026-10-01";
+  b.className="chip "+e.t+(prov?" tbc":"");
+  if(e.who.includes("Alice"))b.dataset.alice="1";
+  if(e.who.includes("Jay"))b.dataset.jay="1";
+  b.innerHTML=`${whoLabel(e)} <span class="who">${initials(e.who)}</span>`+(prov?` <span class="prov">tbc</span>`:"");
+  const tip=`${e.title}${prov?" (provisional)":""}${e.n?" — "+e.n:""} · ${e.who.join(" & ")}`;
+  b.addEventListener("mousemove",ev=>showTip(ev,e));
+  b.addEventListener("mouseleave",hideTip);
+  b.setAttribute("title",tip);
+  return b;
+}
+const tip=document.getElementById("tip");
+function showTip(ev,e){
+  tip.innerHTML=`<b>${e.title}${e.d>="2026-10-01"?" — provisional (tbc)":""}</b><span class="m">${fmt(e.d)} · ${whoLabel(e)==="Studio"?"Studio":e.v} · ${e.who.join(" & ")}</span>${e.n?`<div>${e.n}</div>`:""}`;
+  tip.style.opacity="1";
+  let x=ev.clientX+14,y=ev.clientY+14;
+  if(x+290>innerWidth)x=ev.clientX-290; if(y+120>innerHeight)y=ev.clientY-120;
+  tip.style.left=x+"px";tip.style.top=y+"px";
+}
+function hideTip(){tip.style.opacity="0";}
+function fmt(d){const p=parse(d);return `${p.da} ${MONTHS[p.m].slice(0,3)} ${p.y}`;}
+
+function buildList(){
+  const src=EV.filter(e=>e.d<"2026-10-01"||(e.t==="placement"&&e.v==="AMC"));
+  const rows=src.slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).map(e=>{
+    const at=[]; if(e.who.includes("Alice"))at.push('data-alice="1"'); if(e.who.includes("Jay"))at.push('data-jay="1"');
+    const prov=e.d>="2026-10-01";
+    return `<tr ${at.join(" ")}><td class="d">${fmt(e.d)}</td><td><span class="tag ${e.t}">${e.t==="studio"?"Studio":e.v}</span></td><td>${e.title}${prov?` <span class="tag tbc-tag">expected · tbc</span>`:""}</td><td>${e.who.join(" & ")}</td></tr>`;
+  }).join("");
+  document.getElementById("list").innerHTML=
+    `<table><thead><tr><th>Date</th><th>Where</th><th>Session</th><th>Who</th></tr></thead><tbody>${rows}</tbody></table>`+
+    `<p class="tbcnote" style="margin-top:12px;color:var(--ink2);font-size:0.85rem">Autumn (from October) is provisional: the Archive of Modern Conflict placement days are expected, though how Jay and Alice will be involved is still to be confirmed with the Archive; Tate placements and studio sessions are also to be confirmed.</p>`;
+}
+
+document.querySelectorAll("[data-f]").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b===btn));
+  document.body.dataset.filter=btn.dataset.f;
+}));
+document.querySelectorAll("[data-v]").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b===btn));
+  document.body.dataset.view=btn.dataset.v;
+}));
+document.getElementById("theme").addEventListener("click",()=>{
+  const cur=document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme",cur==="dark"?"light":"dark");
+});
+build();buildList();
+</script>
+</body>
+</html>
