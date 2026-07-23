@@ -148,7 +148,7 @@
   <div class="list" id="list"></div>
 
   <footer>
-    Source: Fleury Studio schedule, as of 23 July 2026. Semester 1–2 run January–June (Bodleian &amp; Archive of Modern Conflict placements); August is studio closure. <strong>The autumn term is not yet scheduled</strong> — it resumes in October on a date still to be confirmed. The expected Archive of Modern Conflict days are summarised above, though how Jay and Alice will be involved there is still to be confirmed; Tate placements and studio sessions are to be confirmed; there are no Bodleian days from October. Studio sessions are Tuesdays.
+    Source: Fleury Studio schedule, as of 23 July 2026. Semester 1–2 run January–June (Bodleian &amp; Archive of Modern Conflict placements); August is studio closure. <strong>The autumn term is not yet scheduled</strong> — it resumes in October on a date still to be confirmed. The autumn is not yet dated — regular Archive of Modern Conflict days are expected to continue but are Michelle's to set for the new semester, and the Tate placements and studio sessions are also to be confirmed; there are no Bodleian days from October. Studio sessions are Tuesdays.
     Maintained by Simon Fleury, Equivalent Experience CIC — questions or changes: <a href="mailto:sfleury@simonfleury.studio">sfleury@simonfleury.studio</a>.
   </footer>
 </div>
@@ -278,17 +278,11 @@ function build(){
     sec.appendChild(grid);cal.appendChild(sec);
   });
   // Autumn (Semester 3) — provisional summary card instead of a full grid
-  const jay=AUT.filter(e=>e.who.includes("Jay")).map(e=>fmt(e.d));
-  const alice=AUT.filter(e=>e.who.includes("Alice")).map(e=>fmt(e.d));
-  let li="";
-  if(jay.length)li+=`<li data-jay="1"><b>Jay:</b> ${jay.join(", ")}</li>`;
-  if(alice.length)li+=`<li data-alice="1"><b>Alice:</b> ${alice.join(", ")}</li>`;
   const card=document.createElement("section");card.className="month autumn";
   card.innerHTML=`<h2>Autumn term — provisional</h2><div class="card">`+
     `<p>Semester 3 resumes in October, though <strong>the restart date is still to be confirmed</strong>.</p>`+
-    `<p class="lead">Expected — Archive of Modern Conflict placement days:</p>`+
-    `<ul class="amc">${li}</ul>`+
-    `<p class="tbcnote">The placement days are expected, but the Archive of Modern Conflict has not yet confirmed how Jay and Alice will be working there. <strong>Also to be confirmed:</strong> Tate paper-conservation placements and the autumn studio sessions.</p>`+
+    `<p>Regular placement days at the Archive of Modern Conflict are expected to continue, alongside Tate paper-conservation placements and the Tuesday studio sessions. The specific days are not yet set: the Archive of Modern Conflict rota for the new semester is Michelle's to arrange and may differ from previous terms, and the Tate and studio dates are still to be confirmed.</p>`+
+    `<p class="tbcnote">Dates will be added here once they are agreed.</p>`+
     `</div>`;
   cal.appendChild(card);
 }
@@ -319,7 +313,7 @@ function hideTip(){tip.style.opacity="0";}
 function fmt(d){const p=parse(d);return `${p.da} ${MONTHS[p.m].slice(0,3)} ${p.y}`;}
 
 function buildList(){
-  const src=EV.filter(e=>e.d<"2026-10-01"||(e.t==="placement"&&e.v==="AMC"));
+  const src=EV.filter(e=>e.d<"2026-10-01");
   const rows=src.slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).map(e=>{
     const at=[]; if(e.who.includes("Alice"))at.push('data-alice="1"'); if(e.who.includes("Jay"))at.push('data-jay="1"');
     const prov=e.d>="2026-10-01";
@@ -328,7 +322,7 @@ function buildList(){
   }).join("");
   document.getElementById("list").innerHTML=
     `<table><thead><tr><th>Date</th><th>Where</th><th>Session</th><th>Who</th></tr></thead><tbody>${rows}</tbody></table>`+
-    `<p class="tbcnote" style="margin-top:12px;color:var(--ink2);font-size:0.85rem">Autumn (from October) is provisional: the Archive of Modern Conflict placement days are expected, though how Jay and Alice will be involved is still to be confirmed with the Archive; Tate placements and studio sessions are also to be confirmed.</p>`;
+    `<p class="tbcnote" style="margin-top:12px;color:var(--ink2);font-size:0.85rem">Autumn (from October) is provisional and not yet dated: placement days at the Archive of Modern Conflict are expected to continue but are Michelle's to set for the new semester, and the Tate placements and studio sessions are still to be confirmed.</p>`;
 }
 
 document.querySelectorAll("[data-f]").forEach(btn=>btn.addEventListener("click",()=>{
