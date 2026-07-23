@@ -529,13 +529,14 @@ LOCATION:Fleury Studio\, 23B Archway Studios\, 25 Bickerton Road\, London N19 5J
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:20260609-55@ee-traineeship-share
+UID:20260715-55@ee-traineeship-share
 DTSTAMP:20260723T000000Z
-DTSTART;VALUE=DATE:20260609
-DTEND;VALUE=DATE:20260610
-SUMMARY:Studio session — Alice & Jay
+DTSTART;VALUE=DATE:20260715
+DTEND;VALUE=DATE:20260716
+SUMMARY:Feedback session (half day) — Alice & Jay
 LOCATION:Fleury Studio\, 23B Archway Studios\, 25 Bickerton Road\, London N19 5JT
 STATUS:CONFIRMED
+DESCRIPTION:End-of-term feedback session\, half day.
 END:VEVENT
 BEGIN:VEVENT
 UID:20261005-56@ee-traineeship-share

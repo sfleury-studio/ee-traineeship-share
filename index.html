@@ -77,6 +77,13 @@
   .card .tbcnote{color:var(--ink2);}
   body[data-filter="Alice"] .autumn li:not([data-alice]),
   body[data-filter="Jay"] .autumn li:not([data-jay]){display:none;}
+  a.chip{text-decoration:none;}
+  .chip.link{cursor:pointer;}
+  .chip .note-i{opacity:.9;font-weight:700;}
+  .chip.link:hover{filter:brightness(1.08);}
+  .barlink{color:var(--ink);text-decoration:none;border:1px solid var(--hair);padding:5px 12px;border-radius:999px;font-size:.85rem;}
+  .barlink:hover{border-color:var(--muted);}
+  .tag-link{color:var(--studio);text-decoration:none;} .tag-link:hover{text-decoration:underline;}
   body[data-filter="Alice"] .chip:not([data-alice]),
   body[data-filter="Jay"] .chip:not([data-jay]){opacity:0.16;filter:grayscale(0.6);}
   /* list view */
@@ -120,6 +127,10 @@
     <div class="group"><span class="lbl">Theme</span>
       <button id="theme">Toggle light / dark</button>
     </div>
+    <div class="group">
+      <a class="barlink" href="studio-sessions.html" target="_blank" rel="noopener">Studio session notes ↗</a>
+      <a class="barlink" href="https://gofile.me/7AGqN/TDUkOM96T" id="nasbtn" target="_blank" rel="noopener" title="Password required — shared separately by Simon">Studio materials (password) ↗</a>
+    </div>
     <div class="group" style="margin-left:auto">
       <span class="lbl">Subscribe</span><a href="calendar.ics" id="ics">add to your calendar (.ics)</a>
     </div>
@@ -129,7 +140,7 @@
     <span class="k"><span class="sw studio"></span>Studio session</span>
     <span class="k"><span class="sw placement"></span>Placement</span>
     <span class="k"><span class="sw visit"></span>Visit</span>
-    <span class="note">Placement venue (Bodleian, AMC, Tate) and trainee are labelled on each entry. The autumn term is summarised at the end and remains provisional.</span>
+    <span class="note">Placement venue (Bodleian, AMC, Tate) and trainee are labelled on each entry; studio sessions marked ↗ open their session notes. The autumn term is summarised at the end and remains provisional.</span>
   </div>
 
   <div class="cal" id="cal"></div>
@@ -137,7 +148,7 @@
   <div class="list" id="list"></div>
 
   <footer>
-    Source: Fleury Studio schedule, as of 23 July 2026. Semester 1–2 run January–June (Bodleian &amp; Archive of Modern Conflict placements); August is studio closure. <strong>The autumn term is not yet scheduled</strong> — it resumes in October on a date still to be confirmed. An indicative pattern of Archive of Modern Conflict days is summarised above but is not yet confirmed with the Archive; Tate placements and studio sessions are to be confirmed; there are no Bodleian days from October. Studio sessions are Tuesdays.
+    Source: Fleury Studio schedule, as of 23 July 2026. Semester 1–2 run January–June (Bodleian &amp; Archive of Modern Conflict placements); August is studio closure. <strong>The autumn term is not yet scheduled</strong> — it resumes in October on a date still to be confirmed. The expected Archive of Modern Conflict days are summarised above, though how Jay and Alice will be involved there is still to be confirmed; Tate placements and studio sessions are to be confirmed; there are no Bodleian days from October. Studio sessions are Tuesdays.
     Maintained by Simon Fleury, Equivalent Experience CIC — questions or changes: <a href="mailto:sfleury@simonfleury.studio">sfleury@simonfleury.studio</a>.
   </footer>
 </div>
@@ -201,7 +212,7 @@ const EV = [
   {d:"2026-06-01",t:"placement",v:"Bodleian",who:["Alice","Jay"],title:"Bodleian placement",n:""},
   {d:"2026-06-01",t:"placement",v:"AMC",who:["Alice"],title:"Archive of Modern Conflict placement",n:"Collection management."},
   {d:"2026-06-02",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio Day with Susan Catcher — lining",n:""},
-  {d:"2026-06-09",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session",n:""},
+  {d:"2026-07-15",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Feedback session (half day)",n:"End-of-term feedback session, half day."},
   {d:"2026-10-05",t:"placement",v:"AMC",who:["Jay"],title:"Archive of Modern Conflict placement",n:"Semester 3 rotation."},
   {d:"2026-10-05",t:"placement",v:"Tate",who:["Alice"],title:"Tate Paper Conservation placement",n:"Semester 3 rotation."},
   {d:"2026-10-06",t:"studio",v:"Studio",who:["Alice","Jay"],title:"Studio session (TBC)",n:""},
@@ -238,6 +249,7 @@ const MONTHS=["January","February","March","April","May","June","July","August",
 const DOW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const initials=w=>w.map(x=>x[0]).join(" ");
 const whoLabel=e=>e.t==="studio"?"Studio":e.v;
+const SESSIONS=new Set(["2026-01-13","2026-01-20","2026-01-27","2026-02-03","2026-02-10","2026-02-17","2026-02-24","2026-03-03","2026-03-17","2026-03-24","2026-03-31","2026-04-09","2026-04-21","2026-04-28","2026-05-05","2026-05-12","2026-05-22","2026-05-26"]);
 
 function parse(d){const[y,m,da]=d.split("-").map(Number);return{y,m:m-1,da};}
 function build(){
@@ -281,13 +293,15 @@ function build(){
   cal.appendChild(card);
 }
 function chip(e){
-  const b=document.createElement("div");
+  const hasNote=e.t==="studio"&&SESSIONS.has(e.d);
+  const b=document.createElement(hasNote?"a":"div");
   const prov=e.d>="2026-10-01";
-  b.className="chip "+e.t+(prov?" tbc":"");
+  b.className="chip "+e.t+(prov?" tbc":"")+(hasNote?" link":"");
+  if(hasNote){b.href="studio-sessions.html#s-"+e.d;b.target="_blank";b.rel="noopener";}
   if(e.who.includes("Alice"))b.dataset.alice="1";
   if(e.who.includes("Jay"))b.dataset.jay="1";
-  b.innerHTML=`${whoLabel(e)} <span class="who">${initials(e.who)}</span>`+(prov?` <span class="prov">tbc</span>`:"");
-  const tip=`${e.title}${prov?" (provisional)":""}${e.n?" — "+e.n:""} · ${e.who.join(" & ")}`;
+  b.innerHTML=`${whoLabel(e)} <span class="who">${initials(e.who)}</span>`+(prov?` <span class="prov">tbc</span>`:"")+(hasNote?` <span class="note-i">↗</span>`:"");
+  const tip=`${e.title}${prov?" (provisional)":""}${e.n?" — "+e.n:""} · ${e.who.join(" & ")}`+(hasNote?" · click for notes":"");
   b.addEventListener("mousemove",ev=>showTip(ev,e));
   b.addEventListener("mouseleave",hideTip);
   b.setAttribute("title",tip);
@@ -309,7 +323,8 @@ function buildList(){
   const rows=src.slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).map(e=>{
     const at=[]; if(e.who.includes("Alice"))at.push('data-alice="1"'); if(e.who.includes("Jay"))at.push('data-jay="1"');
     const prov=e.d>="2026-10-01";
-    return `<tr ${at.join(" ")}><td class="d">${fmt(e.d)}</td><td><span class="tag ${e.t}">${e.t==="studio"?"Studio":e.v}</span></td><td>${e.title}${prov?` <span class="tag tbc-tag">expected · tbc</span>`:""}</td><td>${e.who.join(" & ")}</td></tr>`;
+    const titleCell=(e.t==="studio"&&SESSIONS.has(e.d))?`<a class="tag-link" href="studio-sessions.html#s-${e.d}" target="_blank" rel="noopener">${e.title}</a> ↗`:e.title;
+    return `<tr ${at.join(" ")}><td class="d">${fmt(e.d)}</td><td><span class="tag ${e.t}">${e.t==="studio"?"Studio":e.v}</span></td><td>${titleCell}${prov?` <span class="tag tbc-tag">expected · tbc</span>`:""}</td><td>${e.who.join(" & ")}</td></tr>`;
   }).join("");
   document.getElementById("list").innerHTML=
     `<table><thead><tr><th>Date</th><th>Where</th><th>Session</th><th>Who</th></tr></thead><tbody>${rows}</tbody></table>`+
